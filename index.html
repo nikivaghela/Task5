@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GST Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+        .my-box {
+            width: 320px;
+            border: 2px solid grey;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        .radio-section {
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+        .result-area {
+            margin-top: 15px;
+            background-color: lightyellow;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="my-box">
+    <h2>GST Calculator</h2>
+
+    <label>Enter Amount:</label><br>
+    <input type="text" id="userAmount" placeholder="Enter number here">
+
+    <div class="radio-section">
+        <label>Type:</label><br>
+        <input type="radio" name="calcType" value="add" checked> Add GST
+        <br>
+        <input type="radio" name="calcType" value="remove"> Remove GST
+    </div>
+
+    <label>Select GST %:</label><br>
+    <select id="userGstRate">
+        <option value="5">5%</option>
+        <option value="12">12%</option>
+        <option value="18">18%</option>
+        <option value="28">28%</option>
+    </select>
+
+    <button onclick="doMath()">Calculate</button>
+
+    <div class="result-area">
+        <p>Original: <span id="resOriginal">0</span></p>
+        <p>GST Amount: <span id="resGst">0</span></p>
+        <p>Total: <span id="resTotal">0</span></p>
+    </div>
+</div>
+
+<script>
+    function doMath() {
+        
+        var amt = document.getElementById("userAmount").value;
+        var rate = document.getElementById("userGstRate").value;
+
+        
+        var type;
+        var radios = document.getElementsByName('calcType');
+        for(var i = 0; i < radios.length; i++) {
+            if(radios[i].checked) {
+                type = radios[i].value;
+            }
+        }
+
+        
+        amt = parseFloat(amt);
+        rate = parseFloat(rate);
+
+        if (isNaN(amt)) {
+            alert("Please enter a valid number");
+            return;
+        }
+
+        var gst = 0;
+        var total = 0;
+        var base = 0;
+
+        if (type == "add") {
+           
+            gst = (amt * rate) / 100;
+            total = amt + gst;
+            base = amt;
+        } else {
+           
+            gst = amt - (amt * (100 / (100 + rate)));
+            total = amt;
+            base = amt - gst;
+        }
+
+       
+        document.getElementById("resOriginal").innerHTML = base.toFixed(2);
+        document.getElementById("resGst").innerHTML = gst.toFixed(2);
+        document.getElementById("resTotal").innerHTML = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
